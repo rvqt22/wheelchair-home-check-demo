@@ -1,4 +1,4 @@
-name: Publish Wheelchair Home Check demo
+name: Publish Wheelchair Home Check ac v169
 on:
   push:
     branches: [main]
@@ -23,7 +23,7 @@ jobs:
       - name: Unpack the public demo build
         run: |
           cat site-part-00 site-part-01 > /tmp/wheelchair-home-check.tar.gz
-          echo '9c669e0a7841121fc9f06008483d9ba442dc3b5e8ea962cb45ea93a63660fe78  /tmp/wheelchair-home-check.tar.gz' | sha256sum -c -
+          echo '5bea6d5b651c253c5ac32b7073e8626da847040c41f48cb2bf62af5d4b66b5b4 /tmp/wheelchair-home-check.tar.gz' | sha256sum -c -
           mkdir site
           tar -xzf /tmp/wheelchair-home-check.tar.gz -C site
           test -s site/index.html
