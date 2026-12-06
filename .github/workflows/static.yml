@@ -23,7 +23,7 @@ jobs:
       - name: Unpack the checked demo build
         run: |
           cat site-part-00 site-part-01 > /tmp/wheelchair-home-check.tar.gz
-          echo 'b79478769d2c3a216b730b9b5e6a62a36acf03d8a6ea348fd2f42fb81852db69 /tmp/wheelchair-home-check.tar.gz' | sha256sum -c -
+          echo 'a52eaf48f62f1874e954907c28dd6a14c3cdee7c65297205f7626c6e49e86be2 /tmp/wheelchair-home-check.tar.gz' | sha256sum -c -
           mkdir site
           tar -xzf /tmp/wheelchair-home-check.tar.gz -C site
           test -s site/index.html
@@ -31,7 +31,10 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: site
       - name: Publish browser demo
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
