@@ -23,7 +23,7 @@ jobs:
       - name: Unpack the checked demo build
         run: |
           cat site-part-00 site-part-01 > /tmp/wheelchair-home-check.tar.gz
-          echo 'a9a9d08953984d36372553c5329112fed01d827acd093f45bf05ed258b477a3d /tmp/wheelchair-home-check.tar.gz' | sha256sum -c -
+          echo 'b79478769d2c3a216b730b9b5e6a62a36acf03d8a6ea348fd2f42fb81852db69 /tmp/wheelchair-home-check.tar.gz' | sha256sum -c -
           mkdir site
           tar -xzf /tmp/wheelchair-home-check.tar.gz -C site
           test -s site/index.html
